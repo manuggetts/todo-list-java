@@ -2,12 +2,14 @@ import java.time.LocalDate;
 
 public class Tarefa {
 
+    private String tipo;
     private String titulo;
     private String descricao;
     private LocalDate dataEntrega;
     private boolean concluida;
 
-    public Tarefa(String titulo, String descricao, LocalDate  dataEntrega) {
+    public Tarefa(String tipo, String titulo, String descricao, LocalDate dataEntrega) {
+        this.tipo = tipo;
         this.titulo = titulo;
         this.descricao = descricao;
         this.dataEntrega = dataEntrega;
@@ -16,10 +18,19 @@ public class Tarefa {
 
     @Override
     public String toString() {
-        return "Título: " + titulo + "\n" +
+        return "Tipo: " + tipo + "\n" +
+                "Título: " + titulo + "\n" +
                 "Descrição: " + descricao + "\n" +
                 "Data de Entrega: " + dataEntrega + "\n" +
                 "Concluída: " + (concluida ? "Sim" : "Não");
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
     public String getTitulo() {
